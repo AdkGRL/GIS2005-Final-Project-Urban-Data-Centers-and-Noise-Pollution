@@ -34,9 +34,9 @@
         </aside>
       </aside>
       
-      // CHANGED ZOOM SO MAP IS CENTERED
+      <!-- CHANGED ZOOM SO MAP IS CENTERED, THEN REMOVED THE LINE TOTALLY-->
       <main>
-        <!-- Reference your web map id, GETTING RID OF WHOLE LINE - center -->
+        <!-- Reference your web map id -->
         <arcgis-map
          item-id="7dfcc1e20ce44eb1875e85dc9eeeaebb"
           id="myMap" popup-disabled>
@@ -96,8 +96,9 @@
               geometryType: "point",
               renderer: highlightRenderer
           });
+
           
-  //ADDING TWO LINES AFTER CONST VIEW
+    // ADDED TWO LINES AFTER CONST VIEW, DELETED ZOOM IN MAIN
           map.add(graphicsLayer);
           const view = viewElement.view;
               view.zoom = 12;
