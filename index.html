@@ -34,12 +34,11 @@
         </aside>
       </aside>
       
-      // Changed the zoom level so the data centers are centered
+      // CHANGED ZOOM SO MAP IS CENTERED
       <main>
-        <!-- Reference your web map id -->
+        <!-- Reference your web map id, GETTING RID OF WHOLE LINE - center -->
         <arcgis-map
          item-id="7dfcc1e20ce44eb1875e85dc9eeeaebb"
-         center="-104.95, 39.75" zoom="1"
           id="myMap" popup-disabled>
 
          <arcgis-zoom slot="top-left"></arcgis-zoom>
@@ -97,9 +96,13 @@
               geometryType: "point",
               renderer: highlightRenderer
           });
-
+          
+  //ADDING TWO LINES AFTER CONST VIEW
           map.add(graphicsLayer);
           const view = viewElement.view;
+              view.zoom = 12;
+              view.center = [-104.95, 39.75];
+          
 
         const popupComponent = viewElement.querySelector("arcgis-popup");
         await popupComponent.componentOnReady();   
