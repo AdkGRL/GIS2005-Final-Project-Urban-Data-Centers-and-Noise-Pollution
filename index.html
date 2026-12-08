@@ -61,13 +61,33 @@
           ]);
 
 
-        // CHANGED THE PORTALITEM ID TO THE DATA CENTER FEATURE LAYER 
+        // CHANGED THE ENTIRE FEATURE LAYER CODE WITH THIS
           const featureLayer = new FeatureLayer({
-          portalItem: {
-          id:"32a006db895b45178bf57895e414154d"
-          },
-          outFields: ["*"],
-          });
+                portalItem: {
+                  id: "32a006db895b45178bf57895e414154d"
+                },
+                outFields: ["*"],
+                popupTemplate: {
+                  title: "{Name}",
+                  content: [
+                    {
+                      type: "fields",
+                      fieldInfos: [
+                        { fieldName: "Name", label: "Data Center" },
+                        { fieldName: "Address", label: "Address" },
+                        { fieldName: "City", label: "City" },
+                        { fieldName: "State", label: "State" },
+                        { fieldName: "Zip", label: "ZIP Code" },
+                        { fieldName: "Capacity", label: "Capacity" },
+                        { fieldName: "Sq Ft", label: "Square Feet" },
+                        { fieldName: "Type", label: "Type" },
+                        { fieldName: "SizeType", label: "Size Type" }
+                      ]
+                    }
+                  ]
+                }
+              });
+         
 
           //ADDED console.log("NEW MAP POSITION CODE IS RUNNING"); TO CHUNK
           const viewElement = document.querySelector("arcgis-map");
