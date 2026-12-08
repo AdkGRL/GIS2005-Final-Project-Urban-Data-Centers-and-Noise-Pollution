@@ -141,13 +141,15 @@
           query.geometry = queryExtent;
           query.spatialRelationship = "intersects";
           query.returnGeometry = true;
-          query.outFields = ["name"];
+            
+      //CHANGED THE FIELD NAMES TO THE DATA CENTER ATTRIBUTE TABLE NAMES
+          query.outFields = ["Name", "Address", "City", "State", "Zip", "Capacity", "Sq Ft", "Type", "SizeType"];
 
           let names = "";
          
 
           featureLayer.queryFeatures(query).then((results) => {
-              console.log("Found " + results.features.length + " stores within the bounding box.");
+              console.log("Found " + results.features.length + " data centers.");
 
               results.features.forEach((feature) => {
 
@@ -160,18 +162,17 @@
             });
 
             const attributes = feature.attributes;
-            const featureName = attributes["name"];
+            const featureName = attributes["Name"];
             names = names + featureName + ", ";
 
-                console.log("Feature name: " + featureName);
+                console.log("Data center name: " + featureName);
             });
 
             names = names.slice(0, -2); //Remove the trailing comma, decreases the number of letter spaces by 2
             // console.log("Names of features found " + names);
             popupComponent.location = mapPoint;
-            popupComponent.heading = 'Store Names';
-            popupComponent.content =
-            `Names found: ${names}`;
+            popupComponent.heading = 'Data Centers';
+            popupComponent.content = `Data Centers found: ${names}`;
             popupComponent.open = true; 
 
         }).catch((error) => {
