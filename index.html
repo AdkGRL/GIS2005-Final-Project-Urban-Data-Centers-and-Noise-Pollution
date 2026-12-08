@@ -136,20 +136,17 @@
           const { mapPoint } = event.detail;
 
           const queryExtent = view.extent.clone();
-
+      //CHANGED THE FIELD NAMES TO THE DATA CENTER ATTRIBUTE TABLE NAMES
           const query = featureLayer.createQuery();
           query.geometry = queryExtent;
           query.spatialRelationship = "intersects";
           query.returnGeometry = true;
-            
-      //CHANGED THE FIELD NAMES TO THE DATA CENTER ATTRIBUTE TABLE NAMES
           query.outFields = ["Name", "Address", "City", "State", "Zip", "Capacity", "Sq Ft", "Type", "SizeType"];
 
-          let names = "";
-         
-
-          featureLayer.queryFeatures(query).then((results) => {
+            featureLayer.queryFeatures(query).then((results) => {
               console.log("Found " + results.features.length + " data centers.");
+              
+              let names = "";
 
               results.features.forEach((feature) => {
 
