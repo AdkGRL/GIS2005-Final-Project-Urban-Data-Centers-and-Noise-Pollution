@@ -96,27 +96,10 @@
           const map = viewElement.map;
 
           // 1. Define a renderer for how the graphics should look
-          const highlightRenderer = {
-              type: "simple",
-              symbol: {
-                  type: "simple-marker",
-                  color: "red",
-                  size: "10px",
-                  outline: { color: "white", width: 1 }
-              }
-          };
-
-          // 2. Create the client-side FeatureLayer
-          const graphicsLayer = new FeatureLayer({
-              title: "Highlighted Data Centers",
-              source: [],
-              objectIdField: "OBJECTID",
-              fields: [{
-                  name: "OBJECTID",
-                  type: "oid"
-              }],
-              geometryType: "point",
-              renderer: highlightRenderer
+  //REMOVE THE 21 CODE LINES FROM HERE TO MAP.ADD, AND SIMPLIFY WITH 3 LINES. DONT NEED HIGHLIGHTRENDER AS EACH GRAPHIC (POINT) WILL HAVE ITS OWN SYMBOL
+         // RECREATE THE HIGHLIGHETED DATA CENTER LAYERS 
+              const graphicsLayer = new GraphicsLayer({
+              title: "Highlighted Data Centers"
           });
 
           
