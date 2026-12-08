@@ -50,12 +50,12 @@
         
         <script type="module">
           // Import specific JS libraries we need for this analysis
-          const [Map, FeatureLayer, Graphic, GraphicsLayer, MapView, Extent] = await
+//WE DON'T NEED ALL OF THESE SO REMOVE GRAPHIC, GRAPHICSLAYER - NO SECOND LAYER
+          const [Map, FeatureLayer, MapView, Extent] = await
           $arcgis.import([
               "@arcgis/core/Map.js",
               "@arcgis/core/layers/FeatureLayer.js",
-              "@arcgis/core/Graphic.js",
-              "@arcgis/core/layers/GraphicsLayer.js",
+  //REMOVE CORRESPONDING LINES - NO SECOND LAYER     
               "@arcgis/core/views/MapView.js",
               "@arcgis/core/geometry/Extent.js"
           ]);
@@ -93,71 +93,60 @@
           const viewElement = document.querySelector("arcgis-map");
           console.log("NEW MAP POSITION CODE IS RUNNING");
           await viewElement.viewOnReady();
-          const map = viewElement.map;
+  //NO LONGER USING map.add SO CAN REMOVE const map = viewElement.map;. PART OF THE CLONE
+         
 
           // 1. Define a renderer for how the graphics should look
-  //REMOVE THE 21 CODE LINES FROM HERE TO MAP.ADD, AND SIMPLIFY WITH 3 LINES. DONT NEED HIGHLIGHTRENDER AS EACH GRAPHIC (POINT) WILL HAVE ITS OWN SYMBOL
-         // RECREATE THE HIGHLIGHETED DATA CENTER LAYERS 
-              const graphicsLayer = new GraphicsLayer({
-              title: "Highlighted Data Centers"
-          });
+  //REMOVE THE 21 CODE LINES FROM HERE TO MAP. DONT NEED THE GRAPHICS LAYER IMPORT, THEY WERE FOR THE OTHER PROJECT
+              
 
           
-    // ADDED TWO LINES AFTER CONST VIEW, DELETED ZOOM IN MAIN. THEN TWEEKED ZOOM. CHANGED LINES BACK TO WHAT IT WAS
-          map.add(graphicsLayer);
-          const view = viewElement.view;
+    //REMOVED map.add(graphicsLayer); AND THE REST, AS AGAIN, DO NOT NEED SECOND LAYER AS WITH THE GROCERY STORES PROJECT
+          
+              const view = viewElement.view;
               view.zoom = 10;
               view.center = [-104.95, 39.60];
           
 
-        const popupComponent = viewElement.querySelector("arcgis-popup");
-        await popupComponent.componentOnReady();   
+              const popupComponent = viewElement.querySelector("arcgis-popup");
+              await popupComponent.componentOnReady();   
 
+  //CLICK EVENT - GET THE LOCATION CLICKED ON MAP
           viewElement.addEventListener("arcgisViewClick", (event) => {
               
-              // Extract mapPoint from event.detail
+          // Extract mapPoint from event.detail
           const { mapPoint } = event.detail;
           const query = featureLayer.createQuery();
-  //CUT CLONE LINE BECAUSE WANT INDIVIDUAL DATA CENTERS, NOT LIST OF ALL DC'S IN CURRENT MAP (LIKE IT DID W GROCERY STORES). 
-  //NO NEED TO KEEP COPY OF ORIGINAL MAP. AND CHANGED GEOMETRY TO A MAP POINT INSTEAD OF MAP EXTENT AND ADDED SEVERAL DESCRIPT LINES
+          //CUT CLONE LINE BECAUSE WANT INDIVIDUAL DATA CENTERS, NOT LIST OF ALL DC'S IN CURRENT MAP (LIKE IT DID W GROCERY STORES). 
+          //NO NEED TO KEEP COPY OF ORIGINAL MAP. AND CHANGED GEOMETRY TO A MAP POINT INSTEAD OF MAP EXTENT AND ADDED SEVERAL DESCRIPT LINES
                  
             query.geometry = mapPoint;
             query.distance = 300;
             query.units = "meters";
             
-          query.spatialRelationship = "intersects";
-          query.returnGeometry = true;
+            query.spatialRelationship = "intersects";
+            query.returnGeometry = true;
         //CHANGED THE FIELD NAMES TO THE DATA CENTER ATTRIBUTE TABLE NAMES  
             query.outFields = ["Name", "Address", "City", "State", "Zip", "Capacity", "Sq Ft", "Type", "SizeType"];
 
             featureLayer.queryFeatures(query).then((results) => {
               console.log("Found " + results.features.length + " data centers.");
-              
-              let names = "";
+  //REMOVED LET NAMES, CREATED IF STATEMENT
 
-              results.features.forEach((feature) => {
+            if (results.features.length > 0) {
 
-                // 1. Give each feature an OBJECTID
-                feature.attributes.OBJECTID = feature.attributes.OBJECTID || Math.floor(Math.random() * 1000000);
-
-                // 2. Use applyEdits to push the graphics to the layer
-                graphicsLayer.applyEdits({
-                addFeatures: results.features
-            });
-
-            const attributes = feature.attributes;
-            const featureName = attributes["Name"];
-            names = names + featureName + ", ";
-
-                console.log("Data center name: " + featureName);
-            });
-
-            names = names.slice(0, -2); //Remove the trailing comma, decreases the number of letter spaces by 2
-            // console.log("Names of features found " + names);
+   // REMOVED AS THIS WAS THE CLONE SECOND LAYER: 1. Give each feature an OBJECTID AND 2. Use applyEdits to push the graphics to the layer. 
+               
+            const feature = results.features[0];
+  //CONNECT POPUP TEMPLATE TO EACH FEATURE     
+            feature.popupTemplate = featureLayer.popupTemplate;  
+  //REMOVE NAMES CODE SINCE WE WANT ALL 9 FIELDS IN THE POPUP
             popupComponent.location = mapPoint;
             popupComponent.heading = 'Data Centers';
-            popupComponent.content = `Data Centers found: ${names}`;
+            popupComponent.content = [feature];
             popupComponent.open = true; 
+
+        }
 
         }).catch((error) => {
             console.error("Query failed: ", error);
