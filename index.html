@@ -79,7 +79,7 @@
                         { fieldName: "State", label: "State" },
                         { fieldName: "Zip", label: "ZIP Code" },
                         { fieldName: "Capacity", label: "Capacity" },
-                        { fieldName: "Sq Ft", label: "Square Feet" },
+                        { fieldName: "Sq_Ft", label: "Square Feet" },
                         { fieldName: "Type", label: "Type" },
                         { fieldName: "SizeType", label: "Size Type" }
                       ]
@@ -127,7 +127,7 @@
             query.spatialRelationship = "intersects";
             query.returnGeometry = true;
         //CHANGED THE FIELD NAMES TO THE DATA CENTER ATTRIBUTE TABLE NAMES  
-            query.outFields = ["Name", "Address", "City", "State", "Zip", "Capacity", "Sq Ft", "Type", "SizeType"];
+            query.outFields = ["Name", "Address", "City", "State", "Zip", "Capacity", "Sq_Ft", "Type", "SizeType"];
 
             featureLayer.queryFeatures(query).then((results) => {
               console.log("Found " + results.features.length + " data centers.");
