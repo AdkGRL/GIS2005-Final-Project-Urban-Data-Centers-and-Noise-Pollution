@@ -68,12 +68,15 @@
                 },
                 outFields: ["*"],
                 popupTemplate: {
-                  title: "{Data Center Information}",
-                  content: [
-                    {
+                    title: "Data Center Information",
+                    content: [
+                        {
+                            type: "text",
+                            text: "<h2 style='font-size:22px; font-weight:bold;'>{Name}</h2>"
+                        },
+                        {
                       type: "fields",
                       fieldInfos: [
-                        { fieldName: "Name", label: "Data Center" },
                         { fieldName: "Address", label: "Address" },
                         { fieldName: "City", label: "City" },
                         { fieldName: "State", label: "State" },
