@@ -90,14 +90,21 @@
                   ]
                 }
               });
-         
+          
+  //MASHUP: ADD CO PUBLIC SCHOOLS LAYER LOCATIONS FROM URL
+            const schoolsLayer = new FeatureLayer({
+            url: "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0",
+            title: "Colorado Public Schools",
+            definitionExpression: "STATE = 'CO'"
+        });      
 
           //ADDED console.log("NEW MAP POSITION CODE IS RUNNING"); TO CHUNK
           const viewElement = document.querySelector("arcgis-map");
           console.log("NEW MAP POSITION CODE IS RUNNING");
           await viewElement.viewOnReady();
   //NO LONGER USING map.add SO CAN REMOVE const map = viewElement.map;. PART OF THE CLONE
-         
+  //MAKE SURE TO ADD THE MAP ELEMENT OF THE SCHOOLS
+          viewElement.map.add(schoolsLayer);
 
           // 1. Define a renderer for how the graphics should look
   //REMOVE THE 21 CODE LINES FROM HERE TO MAP. DONT NEED THE GRAPHICS LAYER IMPORT, THEY WERE FOR THE OTHER PROJECT
