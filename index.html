@@ -95,7 +95,7 @@
             const schoolsLayer = new FeatureLayer({
             url: "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0",
             title: "Colorado Public Schools",
-            definitionExpression: "STATE = 'CO'"
+            definitionExpression: "STATE = 'CO'",
   //ADD FIELD INFO FOR NEW POPUP FOR SCHOOLS 
               popupTemplate: {
                 title: "{NAME}",
@@ -155,23 +155,22 @@
             query.returnGeometry = true;
 
 //SEARCH INSTRUCTIONS LIKE THE DATA CENTER ONE, BUT FOR SCHOOLS
-            schoolquery.geometry = mapPoint;
-            schoolquery.distance = 300;
-            schoolquery.units = "meters";
+            schoolQuery.geometry = mapPoint;
+            schoolQuery.distance = 300;
+            schoolQuery.units = "meters";
             
-            schoolquery.spatialRelationship = "intersects";
-            schoolquery.returnGeometry = true;
+            schoolQuery.spatialRelationship = "intersects";
+            schoolQuery.returnGeometry = true;
 
-schoolQuery.outFields = ["NAME", "STREET", "CITY"];
         //CHANGED THE FIELD NAMES TO THE DATA CENTER ATTRIBUTE TABLE NAMES  
             query.outFields = ["Name", "Address", "City", "State", "Zip", "Capacity", "Sq_Ft", "Type", "SizeType"];
             
-            schoolquery.outFields = ["NAME", "STREET", "CITY"];
+            schoolQuery.outFields = ["NAME", "STREET", "CITY"];
   
   //DIDN'T KNOW THIS EXISTED, BUT FOR TWO SEPARATE QUERIES
             Promise.all([
               featureLayer.queryFeatures(query),
-              schoolsLayer.queryFeatures(schoolquery)
+              schoolsLayer.queryFeatures(schoolQuery)
             ]).then(([results,schoolResults]) => {
                 
               console.log("Found " + results.features.length + " data centers.");
@@ -182,16 +181,16 @@ schoolQuery.outFields = ["NAME", "STREET", "CITY"];
 
    // REMOVED AS THIS WAS THE CLONE SECOND LAYER: 1. Give each feature an OBJECTID AND 2. Use applyEdits to push the graphics to the layer. 
                
-            const feature = results.features[0];
+            const feature = results.features.length > 0 ? results.features[0] : null;
   //FOR SCHOOLS
-            const school = schoolResults.features[0];
+            const school = schoolResults.features.length > 0 ? schoolResults.features[0] : null;
   //CONNECT POPUP TEMPLATE TO EACH FEATURE (DATA CENTER)   
           if (feature) {
             feature.popupTemplate = featureLayer.popupTemplate;
           }
   //CONNECT POPUP TEMPLATE TO EACH SCHOOL 
           if (school) {
-            school.popupTemplate = schoolLayer.popupTemplate;
+            school.popupTemplate = schoolsLayer.popupTemplate;
           } 
               
   //REMOVE NAMES CODE SINCE WE WANT ALL 9 FIELDS IN THE POPUP
@@ -200,8 +199,6 @@ schoolQuery.outFields = ["NAME", "STREET", "CITY"];
   //FILTERS ONE OR BOTH OR NONE
             popupComponent.features = [feature, school].filter(Boolean);
             popupComponent.open = true; 
-//FOR THE SCHOOL LAYER
-            const feature = results.features[0];
 
         }
 
