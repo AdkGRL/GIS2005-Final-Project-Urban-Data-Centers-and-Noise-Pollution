@@ -5,7 +5,7 @@
     <script type="module" src="https://js.arcgis.com/5.1/"></script>
   </HEAD>
   <BODY>
-    
+    <div class="container">
   
       
  <header>
@@ -19,9 +19,9 @@
 </header>
       
       <!-- HTML for left sidebar -->
-      <aside class="sidebar-l"> 
+      <aside class="sidebar-l-top"> 
         <strong>Layer Visibility</strong>
-        <aside class="sidebar-l-top">
+        <div>
         
         <div>
             <arcgis-layer-list reference-element="myMap"></arcgis-layer-list>
@@ -42,7 +42,7 @@
         </div>
 
           
-        </aside>
+        </div>
       </aside>
       
       <!-- CHANGED ZOOM SO MAP IS CENTERED, THEN REMOVED THE LINE TOTALLY-->
