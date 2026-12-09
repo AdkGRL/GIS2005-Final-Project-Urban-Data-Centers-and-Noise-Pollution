@@ -68,7 +68,7 @@
                 },
                 outFields: ["*"],
                 popupTemplate: {
-                  title: "{Name}",
+                  title: "{Data Centers}",
                   content: [
                     {
                       type: "fields",
@@ -143,7 +143,7 @@
   //REMOVE NAMES CODE SINCE WE WANT ALL 9 FIELDS IN THE POPUP
             popupComponent.location = mapPoint;
             popupComponent.heading = 'Data Centers';
-            popupComponent.content = [feature];
+            popupComponent.features = [feature];
             popupComponent.open = true; 
 
         }
