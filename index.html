@@ -96,6 +96,21 @@
             url: "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0",
             title: "Colorado Public Schools",
             definitionExpression: "STATE = 'CO'"
+  //ADD FIELD INFO FOR NEW POPUP FOR SCHOOLS 
+              popupTemplate: {
+                title: "{NAME}",
+                content: [
+                    {
+                        type: "fields",
+                        fieldInfos: [
+                            { fieldName: "STREET", label: "Address" },
+                            { fieldName: "CITY", label: "City" },
+                            { fieldName: "STATE", label: "State" },
+                            { fieldName: "ZIP", label: "ZIP Code" }
+                        ]
+                    }
+                ]
+            }
         });      
 
           //ADDED console.log("NEW MAP POSITION CODE IS RUNNING"); TO CHUNK
@@ -127,6 +142,8 @@
           // Extract mapPoint from event.detail
           const { mapPoint } = event.detail;
           const query = featureLayer.createQuery();
+  //CREATE SEPARATE QUERY FOR SCHOOLS
+          const schoolQuery = schoolsLayer.createQuery();
           //CUT CLONE LINE BECAUSE WANT INDIVIDUAL DATA CENTERS, NOT LIST OF ALL DC'S IN CURRENT MAP (LIKE IT DID W GROCERY STORES). 
           //NO NEED TO KEEP COPY OF ORIGINAL MAP. AND CHANGED GEOMETRY TO A MAP POINT INSTEAD OF MAP EXTENT AND ADDED SEVERAL DESCRIPT LINES
                  
@@ -136,25 +153,55 @@
             
             query.spatialRelationship = "intersects";
             query.returnGeometry = true;
+
+//SEARCH INSTRUCTIONS LIKE THE DATA CENTER ONE, BUT FOR SCHOOLS
+            schoolquery.geometry = mapPoint;
+            schoolquery.distance = 300;
+            schoolquery.units = "meters";
+            
+            schoolquery.spatialRelationship = "intersects";
+            schoolquery.returnGeometry = true;
+
+schoolQuery.outFields = ["NAME", "STREET", "CITY"];
         //CHANGED THE FIELD NAMES TO THE DATA CENTER ATTRIBUTE TABLE NAMES  
             query.outFields = ["Name", "Address", "City", "State", "Zip", "Capacity", "Sq_Ft", "Type", "SizeType"];
-
-            featureLayer.queryFeatures(query).then((results) => {
+            
+            schoolquery.outFields = ["NAME", "STREET", "CITY"];
+  
+  //DIDN'T KNOW THIS EXISTED, BUT FOR TWO SEPARATE QUERIES
+            Promise.all([
+              featureLayer.queryFeatures(query),
+              schoolsLayer.queryFeatures(schoolquery)
+            ]).then(([results,schoolResults]) => {
+                
               console.log("Found " + results.features.length + " data centers.");
-  //REMOVED LET NAMES, CREATED IF STATEMENT
+                
+  //REMOVED LET NAMES, CREATED IF STATEMENT, ADD SCHOOL STATEMENT TOO (EITHER OR WILL POP UP)
 
-            if (results.features.length > 0) {
+            if (results.features.length > 0 || schoolResults.features.length > 0) {
 
    // REMOVED AS THIS WAS THE CLONE SECOND LAYER: 1. Give each feature an OBJECTID AND 2. Use applyEdits to push the graphics to the layer. 
                
             const feature = results.features[0];
-  //CONNECT POPUP TEMPLATE TO EACH FEATURE     
-            feature.popupTemplate = featureLayer.popupTemplate;  
+  //FOR SCHOOLS
+            const school = schoolResults.features[0];
+  //CONNECT POPUP TEMPLATE TO EACH FEATURE (DATA CENTER)   
+          if (feature) {
+            feature.popupTemplate = featureLayer.popupTemplate;
+          }
+  //CONNECT POPUP TEMPLATE TO EACH SCHOOL 
+          if (school) {
+            school.popupTemplate = schoolLayer.popupTemplate;
+          } 
+              
   //REMOVE NAMES CODE SINCE WE WANT ALL 9 FIELDS IN THE POPUP
             popupComponent.location = mapPoint;
-            popupComponent.heading = 'Data Centers';
-            popupComponent.features = [feature];
+            popupComponent.heading = 'In Noise Pollution Zone';
+  //FILTERS ONE OR BOTH OR NONE
+            popupComponent.features = [feature, school].filter(Boolean);
             popupComponent.open = true; 
+//FOR THE SCHOOL LAYER
+            const feature = results.features[0];
 
         }
 
