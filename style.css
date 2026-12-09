@@ -92,16 +92,4 @@ footer {
   color: #dce5eb;
 }
 
-.header-image {
-  width: 100%;
-  height: 180px;
-  overflow: hidden;
-}
 
-.header-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
-  display: block;
-}
